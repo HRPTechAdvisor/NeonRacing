@@ -61,7 +61,7 @@ export default function AboutPage() {
 
       <SiteSection id="maker" title="Who makes it">
         <p className={READ}>
-          {SITE_NAME} is a one-person project. Its code is open source on{" "}
+          The NeonRacing edition is maintained by Sean J. Smith · HRPTechAdvisor · DJTP — The Real Established Portal. It is based on LibreCorsa by KhazP and its contributors. Its code is open source on{" "}
           <a href={REPO_URL} className={TEXT_LINK}>
             GitHub
           </a>

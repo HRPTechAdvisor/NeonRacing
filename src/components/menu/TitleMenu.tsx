@@ -562,7 +562,7 @@ const Credits: React.FC = () => {
         </Button>
       </div>
 
-      <p className="lc-hint m-0 max-w-[620px] border-t border-lc-line pt-3.5">{tx("builtWith")}</p>
+      <section className="border-t border-lc-line pt-3.5"><h3 className="lc-row-label">NeonRacing edition</h3><p className="lc-body">Sean J. Smith · HRPTechAdvisor · DJTP · The Real Established Portal. Fork maintenance and visual identity. Original LibreCorsa game by KhazP and contributors; all asset and code credits remain in force.</p><a href={REPO_URL} className={linkClass}>Corresponding source code</a></section><p className="lc-hint m-0 max-w-[620px] border-t border-lc-line pt-3.5">{tx("builtWith")}</p>
     </div>
   );
 };

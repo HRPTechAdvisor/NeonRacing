@@ -49,6 +49,7 @@ export const metadata: Metadata = {
   title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
+  publisher: "HRPTechAdvisor",
   keywords: [
     "sim racing",
     "racing simulator",
@@ -61,8 +62,8 @@ export const metadata: Metadata = {
     "force feedback",
     "WebGL",
   ],
-  authors: [{ name: "KhazP", url: "https://github.com/KhazP" }],
-  creator: "KhazP",
+  authors: [{ name: "Sean J. Smith — NeonRacing fork maintainer", url: "https://github.com/HRPTechAdvisor" }, { name: "KhazP — original LibreCorsa creator", url: "https://github.com/KhazP" }],
+  creator: "KhazP (original game); Sean J. Smith (NeonRacing edition)",
   category: "games",
   // The patch notes as RSS (src/app/feed.xml): pages with their own alternates leave it to the home page
   alternates: { canonical: "/", types: { "application/rss+xml": [{ url: "/feed.xml", title: "LibreCorsa: What's new" }] } },
@@ -86,7 +87,7 @@ export const metadata: Metadata = {
   // Metadata URLs don't get a base path on their own
   // The SVG emblem draws its small version under 32 px; the PNG and ICO frames are for browsers without SVG icons
   icons: {
-    icon: [
+    icon: [{ url: withBasePath("/branding/neonracing-mark.svg"), sizes: "any", type: "image/svg+xml" },
       { url: withBasePath("/favicon.ico"), sizes: "16x16 32x32 48x48" },
       { url: withBasePath("/branding/favicon-32.png"), sizes: "32x32", type: "image/png" },
       { url: withBasePath("/branding/favicon-16.png"), sizes: "16x16", type: "image/png" },

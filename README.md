@@ -1,4 +1,4 @@
-> **NeonRacing** — independent, noncommercial fork of LibreCorsa. [Fork build and licensing notes](NEONRACING.md). Original project documentation follows.
+> **NeonRacing** · Sean J. Smith · HRPTechAdvisor · DJTP · The Real Established Portal — independent, noncommercial fork of LibreCorsa. [Fork build and licensing notes](NEONRACING.md). Original project documentation follows.
 
 <div align="center">
 

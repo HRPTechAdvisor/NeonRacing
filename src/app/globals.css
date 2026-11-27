@@ -128,14 +128,17 @@ html:lang(ar) * {
  * No hex value belongs in a component.
  */
 @theme {
+  --color-nr-pink: #ed36a0;
+  --color-nr-purple: #8863ff;
+
   /* Brand and focus */
-  --color-lc-volt: #ccff00; /* the cursor, the main action, the player */
-  --color-lc-volt-hi: #d9ff33; /* volt under the pointer */
-  --color-lc-volt-dim: #99bf00; /* volt pressed */
+  --color-lc-volt: #39efb5; /* the cursor, the main action, the player */
+  --color-lc-volt-hi: #79ffcf; /* volt under the pointer */
+  --color-lc-volt-dim: #25b889; /* volt pressed */
 
   /* Meaning */
   --color-lc-crimson: #ff2a3c; /* losing time, invalid, braking, alerts, destructive */
-  --color-lc-cyan: #00e5ff; /* information, an open panel, ERS and aero */
+  --color-lc-cyan: #42baff; /* information, an open panel, ERS and aero */
   --color-lc-purple: #b845ff; /* overall fastest */
   --color-lc-green: #00e676; /* personal best, gaining time, success */
   --color-lc-amber: #ffb300; /* caution, warnings */
@@ -157,10 +160,10 @@ html:lang(ar) * {
 
   /* Surfaces, darkest first */
   --color-lc-well: #050608; /* inset wells inside a card: inputs, stat tiles */
-  --color-lc-void: #08090d; /* the canvas, ink on volt */
-  --color-lc-carbon: #11131a; /* panels and cards */
+  --color-lc-void: #090b12; /* the canvas, ink on volt */
+  --color-lc-carbon: #151321; /* panels and cards */
   --color-lc-titanium: #1b1f2b; /* raised wells, slider track, an off switch */
-  --color-lc-line: #262b3d; /* hairlines inside a sheet, a chosen pill */
+  --color-lc-line: #33294b; /* hairlines inside a sheet, a chosen pill */
   --color-lc-keyline: #3a4157; /* key caps, prompt outlines, hairline under the pointer */
 
   /* Text, dimmest first */
