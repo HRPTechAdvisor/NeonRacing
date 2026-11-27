@@ -1,3 +1,5 @@
+> **NeonRacing** — independent, noncommercial fork of LibreCorsa. [Fork build and licensing notes](NEONRACING.md). Original project documentation follows.
+
 <div align="center">
 
 <img src="docs/media/banner.png" alt="LibreCorsa: open-source 500 Hz motorsport sim" width="100%" />

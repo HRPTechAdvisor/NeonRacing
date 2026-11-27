@@ -1,0 +1,45 @@
+name: NeonRacing free preview
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: neonracing-preview
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Build local-content edition
+        env:
+          NEXT_PUBLIC_BASE_PATH: /NeonRacing
+          NEXT_PUBLIC_SITE_URL: https://hrptechadvisor.github.io/NeonRacing
+          NEXT_PUBLIC_HOSTED_CONTENT: '0'
+          NEXT_PUBLIC_ONLINE_API: ''
+          NEXT_PUBLIC_NEONRACING: '1'
+        run: npm run build
+      - name: Verify export
+        run: |
+          test -s out/index.html
+          test -s out/play.html
+          test -s out/offline-manifest.json
+          touch out/.nojekyll
+          cp LICENSE CREDITS.md THIRD_PARTY_NOTICES.md out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NeonRacing-preview
+          path: out/
+          retention-days: 14
+          include-hidden-files: true
+          if-no-files-found: error
