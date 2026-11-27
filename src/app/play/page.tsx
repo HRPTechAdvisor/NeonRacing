@@ -15,7 +15,7 @@ export default function PlayPage() {
   return (
     <main className="h-dvh w-screen overflow-hidden bg-lc-void">
       {/* Read by screen readers and search engines; the game itself draws to a canvas */}
-      <h1 className="sr-only">Play LibreCorsa: free open-source racing simulator in your browser</h1>
+      <h1 className="sr-only">Play NeonRacing by HRPTechAdvisor and Sean J. Smith</h1>
       <p className="sr-only">{SITE_DESCRIPTION}</p>
       <TrackGate />
       {/* Once for the whole page, across circuit reloads: starts the account side and asks its questions */}

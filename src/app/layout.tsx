@@ -91,7 +91,7 @@ export const metadata: Metadata = {
       { url: withBasePath("/favicon.ico"), sizes: "16x16 32x32 48x48" },
       { url: withBasePath("/branding/favicon-32.png"), sizes: "32x32", type: "image/png" },
       { url: withBasePath("/branding/favicon-16.png"), sizes: "16x16", type: "image/png" },
-      { url: withBasePath("/branding/librecorsa-mark.svg"), type: "image/svg+xml" },
+      { url: withBasePath("/branding/neonracing-mark.svg"), type: "image/svg+xml" },
     ],
     apple: [{ url: withBasePath("/branding/apple-touch-icon.png"), sizes: "180x180" }],
   },
@@ -99,7 +99,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   // ui-allow: hex-in-style the browser chrome's colour is metadata, which cannot read a CSS token (lc-void)
-  themeColor: "#08090D",
+  themeColor: "#090B12",
   colorScheme: "dark",
   // Draw under the notch, Dynamic Island and home indicator: the scene runs edge to edge and the UI keeps
   // to the safe area by itself (.lc-safe-frame, env(safe-area-inset-*); docs/DESIGN.md §9)

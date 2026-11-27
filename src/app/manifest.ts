@@ -18,15 +18,15 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "fullscreen",
     orientation: "landscape",
     // ui-allow: hex-in-style the browser reads the manifest, which cannot hold a CSS token (lc-void)
-    background_color: "#08090D",
+    background_color: "#090B12",
     // ui-allow: hex-in-style as above
-    theme_color: "#08090D",
+    theme_color: "#090B12",
     categories: ["games", "sports"],
     prefer_related_applications: false,
     icons: [
       { src: withBasePath("/branding/icon-192.png"), sizes: "192x192", type: "image/png", purpose: "any" },
       { src: withBasePath("/branding/icon-512.png"), sizes: "512x512", type: "image/png", purpose: "any" },
-      { src: withBasePath("/branding/librecorsa-mark.svg"), sizes: "any", type: "image/svg+xml", purpose: "any" },
+      { src: withBasePath("/branding/neonracing-mark.svg"), sizes: "any", type: "image/svg+xml", purpose: "any" },
       { src: withBasePath("/branding/icon-maskable-192.png"), sizes: "192x192", type: "image/png", purpose: "maskable" },
       { src: withBasePath("/branding/icon-maskable-512.png"), sizes: "512x512", type: "image/png", purpose: "maskable" },
       { src: withBasePath("/branding/icon-monochrome-512.png"), sizes: "512x512", type: "image/png", purpose: "monochrome" },
