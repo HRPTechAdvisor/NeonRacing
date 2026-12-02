@@ -9,11 +9,11 @@
 #include "Engine/StaticMeshActor.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/SkyLight.h"
-#include "Engine/SkyAtmosphere.h"
+#include "Components/SkyAtmosphereComponent.h"
 #include "EngineUtils.h"
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
-#include "Engine/PlayerStart.h"
+#include "GameFramework/PlayerStart.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/SkyLightComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -97,7 +97,7 @@ void ANRGameMode::StartPlay(){
  for(const FVector& G:Gates){Block(G+FVector(0,1000,120),FVector(.3,.3,2.4)); Block(G+FVector(0,-1000,120),FVector(.3,.3,2.4));}
  auto* Sun=W->SpawnActor<ADirectionalLight>(FVector(0,0,3000),FRotator(-35,35,0));
  if(Sun){Sun->GetLightComponent()->SetMobility(EComponentMobility::Movable);}
- W->SpawnActor<ASkyAtmosphere>();
+ if(auto* Atmosphere=W->SpawnActor<AActor>()){ auto* Component=NewObject<USkyAtmosphereComponent>(Atmosphere); Atmosphere->SetRootComponent(Component); Atmosphere->AddInstanceComponent(Component); Component->RegisterComponent(); }
  auto* Sky=W->SpawnActor<ASkyLight>(); if(Sky){Sky->GetLightComponent()->SetMobility(EComponentMobility::Movable); Sky->GetLightComponent()->RecaptureSky();}
  W->SpawnActor<APlayerStart>(FVector(0,0,0),FRotator::ZeroRotator);
  Super::StartPlay();
