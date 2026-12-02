@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/GameModeBase.h"
+#include "GameFramework/HUD.h"
 #include "NRGame.generated.h"
 
 class UBoxComponent;
@@ -14,6 +15,11 @@ class ANRCar : public APawn {
  GENERATED_BODY()
 public:
  ANRCar();
+ float GetSpeedKmh() const { return FMath::Abs(Speed)*0.036f; }
+ int32 GetCheckpoint() const { return Checkpoint; }
+ int32 GetLap() const { return Lap; }
+ float GetRaceTime() const { return RaceTime; }
+ bool IsFinished() const { return Lap >= 3; }
  virtual void Tick(float DeltaSeconds) override;
  virtual void SetupPlayerInputComponent(UInputComponent* Input) override;
 protected:
@@ -27,6 +33,15 @@ private:
  void Drive(float V);
  void Steer(float V);
  void ResetCar();
+ void ToggleCamera();
+ void BrakeOn();
+ void BrakeOff();
+ bool bBrake=false, bCloseCamera=false;
+ int32 Checkpoint=0, Lap=0;
+ float RaceTime=0;
+ UPROPERTY() TArray<UStaticMeshComponent*> Wheels;
+ UPROPERTY() UStaticMeshComponent* Cabin;
+ UPROPERTY() class UMaterialInstanceDynamic* Paint;
  FVector StartLocation;
  FRotator StartRotation;
 };
@@ -37,4 +52,10 @@ class ANRGameMode : public AGameModeBase {
 public:
  ANRGameMode();
  virtual void StartPlay() override;
+};
+UCLASS()
+class ANRHUD : public AHUD {
+ GENERATED_BODY()
+public:
+ virtual void DrawHUD() override;
 };
