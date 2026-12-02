@@ -37,7 +37,17 @@ private:
  void ToggleCamera();
  void BrakeOn();
  void BrakeOff();
+ void TogglePause();
  bool bBrake=false, bCloseCamera=false;
+ bool bAnimatedWheels = false;
+ float WheelRollDegrees = 0.f;
+ void UpdateDriveTest(float DeltaSeconds);
+ bool bDriveTest = false;
+ float DriveTestElapsed = 0.f;
+ float DriveTestLimit = 130.f;
+ double PreviousFrameTime = 0.0;
+ FString DriveReportPath;
+ TArray<float> DriveFrameMilliseconds;
  FNRRaceProgress Race;
  UPROPERTY() TArray<UStaticMeshComponent*> Wheels;
  UPROPERTY() UStaticMeshComponent* Cabin;
