@@ -1,0 +1,13 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.8",
+  "Category": "Games",
+  "Description": "NeonRacing native PC and console prototype",
+  "Modules": [
+    {
+      "Name": "NeonRacing",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}
