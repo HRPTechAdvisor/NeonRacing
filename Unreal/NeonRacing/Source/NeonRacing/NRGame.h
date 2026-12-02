@@ -3,6 +3,7 @@
 #include "GameFramework/Pawn.h"
 #include "GameFramework/GameModeBase.h"
 #include "GameFramework/HUD.h"
+#include "NRRaceProgress.h"
 #include "NRGame.generated.h"
 
 class UBoxComponent;
@@ -16,10 +17,10 @@ class ANRCar : public APawn {
 public:
  ANRCar();
  float GetSpeedKmh() const { return FMath::Abs(Speed)*0.036f; }
- int32 GetCheckpoint() const { return Checkpoint; }
- int32 GetLap() const { return Lap; }
- float GetRaceTime() const { return RaceTime; }
- bool IsFinished() const { return Lap >= 3; }
+ int32 GetCheckpoint() const { return Race.Gate; }
+ int32 GetLap() const { return Race.Lap; }
+ float GetRaceTime() const { return Race.Elapsed; }
+ bool IsFinished() const { return Race.IsFinished(); }
  virtual void Tick(float DeltaSeconds) override;
  virtual void SetupPlayerInputComponent(UInputComponent* Input) override;
 protected:
@@ -37,8 +38,7 @@ private:
  void BrakeOn();
  void BrakeOff();
  bool bBrake=false, bCloseCamera=false;
- int32 Checkpoint=0, Lap=0;
- float RaceTime=0;
+ FNRRaceProgress Race;
  UPROPERTY() TArray<UStaticMeshComponent*> Wheels;
  UPROPERTY() UStaticMeshComponent* Cabin;
  UPROPERTY() class UMaterialInstanceDynamic* Paint;

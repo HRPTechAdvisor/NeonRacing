@@ -61,7 +61,7 @@ void ANRCar::BrakeOn(){bBrake=true;}
 void ANRCar::BrakeOff(){bBrake=false;}
 void ANRCar::Drive(float V){Throttle=V;}
 void ANRCar::Steer(float V){Steering=V;}
-void ANRCar::ResetCar(){Speed=0; Checkpoint=0; Lap=0; RaceTime=0; SetActorLocationAndRotation(StartLocation,StartRotation,false,nullptr,ETeleportType::TeleportPhysics);}
+void ANRCar::ResetCar(){Speed=0; Race.Reset(); SetActorLocationAndRotation(StartLocation,StartRotation,false,nullptr,ETeleportType::TeleportPhysics);}
 void ANRCar::SetupPlayerInputComponent(UInputComponent* Input){
  Super::SetupPlayerInputComponent(Input);
  Input->BindAxis("Drive",this,&ANRCar::Drive);
@@ -73,7 +73,7 @@ void ANRCar::SetupPlayerInputComponent(UInputComponent* Input){
 }
 void ANRCar::Tick(float Dt){
  Super::Tick(Dt);
- if(!IsFinished()) RaceTime+=Dt;
+ Race.AdvanceTime(Dt);
  Speed=FMath::Clamp(Speed+Throttle*1600*Dt,-1200.f,6500.f);
  if(bBrake||IsFinished()) Speed=FMath::FInterpConstantTo(Speed,0,Dt,3500);
  if(FMath::IsNearlyZero(Throttle)) Speed=FMath::FInterpConstantTo(Speed,0,Dt,350);
@@ -81,7 +81,7 @@ void ANRCar::Tick(float Dt){
  FHitResult Hit;
  AddActorWorldOffset(GetActorForwardVector()*Speed*Dt,true,&Hit);
  if(Hit.bBlockingHit) Speed=0;
- if(!IsFinished() && FVector::DistSquared2D(GetActorLocation(),Gates[Checkpoint])<FMath::Square(900.f)) { if(++Checkpoint==4){Checkpoint=0;++Lap;} }
+ if(!IsFinished() && FVector::DistSquared2D(GetActorLocation(),Gates[Race.Gate])<FMath::Square(900.f)) { Race.Visit(Race.Gate); }
 }
 ANRGameMode::ANRGameMode(){DefaultPawnClass=ANRCar::StaticClass(); HUDClass=ANRHUD::StaticClass();}
 void ANRGameMode::StartPlay(){
