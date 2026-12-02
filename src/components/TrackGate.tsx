@@ -41,6 +41,7 @@ export const TrackGate: React.FC = () => {
   /** The circuit the simulator is mounted on (null before the first load lands) */
   const trackIdRef = useRef<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [startupFailed, setStartupFailed] = useState(false);
   const [safeStartNotice, setSafeStartNotice] = useState<string | null>(null);
   /** Bumped to mount the circuit again from scratch (a new canvas and WebGL context, after the old one was lost) */
   const [mount, setMount] = useState(0);
@@ -52,6 +53,7 @@ export const TrackGate: React.FC = () => {
     const req = ++requestRef.current;
     // A new pick replaces the last one's notice
     setError(null);
+    setStartupFailed(false);
     try {
       const info = await activateTrack(id, opts);
       if (req !== requestRef.current) return;
@@ -73,6 +75,8 @@ export const TrackGate: React.FC = () => {
       } catch (fallbackErr) {
         // This only fails if the bundled circuit is broken too
         console.error("Default circuit fallback failed:", fallbackErr);
+        if (req === requestRef.current) setStartupFailed(true);
+        return;
       }
       if (req !== requestRef.current) return;
       trackIdRef.current = DEFAULT_TRACK_ID;
@@ -107,7 +111,13 @@ export const TrackGate: React.FC = () => {
     return () => window.clearTimeout(id);
   }, [error]);
 
-  if (!trackId) return null;
+  if (!trackId) return (
+    <section className="flex h-full w-full flex-col items-center justify-center gap-4 bg-lc-void p-6 text-center text-white" aria-busy={!startupFailed}>
+      <h2 className="text-2xl font-bold">NeonRacing</h2>
+      <p role="status">{startupFailed ? "The circuit could not be loaded. Check your connection or local assets and try again." : "Preparing circuit and vehicle simulation…"}</p>
+      {startupFailed && <button className="rounded border border-white px-6 py-3 focus-visible:outline focus-visible:outline-2" onClick={() => void select(DEFAULT_TRACK_ID)}>Retry circuit</button>}
+    </section>
+  );
   return (
     <>
       <RenderProfiler id="sim">
