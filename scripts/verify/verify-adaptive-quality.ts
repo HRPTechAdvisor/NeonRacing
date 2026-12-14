@@ -393,6 +393,33 @@ check("Budget: the system's 30 Hz (iOS Low Power Mode) when it holds every page 
   check("The player picks other graphics: back to their settings, on the new ladder", before > 0 && g.level === 0 && g.floor === 2);
 }
 
+// --- Discontinuous and invalid timing ---
+{
+  const g = new QualityGovernor(5);
+  g.frame(0, HZ60, HZ60);
+  g.frame(20_000, HZ60, HZ60);
+  for (let t = 20_050; t <= 22_000; t += 50) g.frame(t, 50, HZ60);
+  const stall = g.frame(24_000, 2000, HZ60);
+  const early = drive(g, 5.5, () => 50, HZ60, 24_000);
+  check("A browser suspension clears prior slow windows and restores resume grace", stall === null && early.length === 0 && g.level === 0);
+  const later = drive(g, 2, () => 50, HZ60, 29_500);
+  check("Sustained slow rendering after suspension still triggers adaptation", later.some((e) => e.event.kind === "step") && g.level === 1);
+}
+{
+  for (const budget of [NaN, Infinity, 0, -1]) {
+    const g = new QualityGovernor(5);
+    const invalid = drive(g, 60, () => 50, budget);
+    check("Invalid frame budget cannot degrade graphics: " + budget, invalid.length === 0 && g.level === 0);
+  }
+  const g = new QualityGovernor(5);
+  g.frame(0, HZ60, HZ60);
+  g.frame(20_000, HZ60, HZ60);
+  for (let t = 20_050; t <= 22_000; t += 50) g.frame(t, 50, HZ60);
+  g.frame(21_000, 50, HZ60);
+  const early = drive(g, 5.5, () => 50, HZ60, 21_000);
+  check("A backward clock clears the old timing window", early.length === 0 && g.level === 0);
+}
+
 // --- The next session ---
 {
   rememberLevel("medium", 1, 3, 1000);

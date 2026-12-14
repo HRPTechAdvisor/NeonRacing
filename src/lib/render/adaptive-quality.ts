@@ -365,6 +365,15 @@ export class QualityGovernor {
 
   /** A frame drawn while driving, `intervalMs` after the previous drawn one, against `budgetMs`: what to do now */
   frame(nowMs: number, intervalMs: number, budgetMs: number): GovernorEvent | null {
+    // A suspended browser, debugger pause, clock reset or invalid timing sample must not
+    // connect slow windows from before and after the interruption. Re-enter resume grace.
+    if (!Number.isFinite(nowMs) || nowMs < 0 ||
+        !Number.isFinite(intervalMs) || intervalMs <= 0 || intervalMs >= 1000 ||
+        !Number.isFinite(budgetMs) || budgetMs <= 0 ||
+        (this.windowStartMs >= 0 && nowMs < this.windowStartMs)) {
+      this.interrupt();
+      return null;
+    }
     if (this.graceUntilMs < 0) {
       this.graceUntilMs = nowMs + (this.started ? STEP_DOWN.resumeGraceMs : STEP_DOWN.startGraceMs);
       this.started = true;
@@ -375,8 +384,7 @@ export class QualityGovernor {
       this.windowStartMs = nowMs;
       return null;
     }
-    // A stall (a hidden tab, a debugger) is not the frame rate
-    if (intervalMs > 0 && intervalMs < 1000) this.intervals.push(intervalMs);
+    this.intervals.push(intervalMs);
     if (nowMs - this.windowStartMs < STEP_DOWN.windowMs) return null;
     this.windowStartMs = nowMs;
     const frames = this.intervals;
