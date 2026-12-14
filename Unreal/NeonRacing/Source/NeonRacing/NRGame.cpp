@@ -454,6 +454,122 @@ void ANRGameMode::StartPlay(){
   Block(Gantry + FVector(-43, Y, 510), FVector(0.09, 1.4, 0.14), Cyan, false);
  }
 
+ // NR_REALISTIC_WORLD_V1: scene-only additions; race route and collision stay unchanged.
+ auto* ShapeMaterial = LoadMat(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
+ auto Tint = [&](const FLinearColor& Color, UMaterialInterface* Fallback) -> UMaterialInterface*
+ {
+  if (!ShapeMaterial) return Fallback;
+  auto* Material = UMaterialInstanceDynamic::Create(ShapeMaterial, this);
+  if (!Material) return Fallback;
+  Material->SetVectorParameterValue(TEXT("Color"), Color);
+  return Material;
+ };
+ auto* Grass = Tint(FLinearColor(.075f,.115f,.041f), Concrete);
+ auto* Soil = Tint(FLinearColor(.12f,.083f,.049f), Concrete);
+ auto* Bark = Tint(FLinearColor(.115f,.069f,.035f), Concrete);
+ auto* LeafDark = Tint(FLinearColor(.025f,.10f,.028f), Concrete);
+ auto* LeafLight = Tint(FLinearColor(.075f,.20f,.043f), Concrete);
+ auto* Brick = Tint(FLinearColor(.29f,.15f,.085f), Concrete);
+ auto* Stone = Tint(FLinearColor(.37f,.34f,.29f), Concrete);
+ auto* Yellow = Tint(FLinearColor(.72f,.48f,.035f), Mark);
+ auto* Rubber = LoadMat(TEXT("/Game/NeonRacing/Materials/M_GT_Tire_Rubber.M_GT_Tire_Rubber"));
+ if (!Rubber) Rubber = Metal;
+ Block(FVector(0,0,-133), FVector(440,360,1.2), Grass, false);
+ for (int32 Side : {-1,1})
+ {
+  const float Y = Side > 0 ? 4770.f : -3300.f;
+  Block(FVector(0,Y,-61), FVector(200,5.8,.16), Stone,false);
+  for (int32 X=-9600; X<=9600; X+=400)
+  {
+   Block(FVector(X,Y,-51), FVector(.035,5.72,.025), Concrete,false);
+   Block(FVector(X,Y-Side*295,-45), FVector(3.9,.25,.32), Stone,false);
+   if ((X/400)%3==0)
+   {
+    Block(FVector(X,Y-Side*322,-67), FVector(.72,.48,.035), Metal,false);
+    for (int32 Slat=-3; Slat<=3; ++Slat)
+     Block(FVector(X+Slat*9,Y-Side*322,-64),FVector(.025,.42,.02),Rubber,false);
+   }
+  }
+  Block(FVector(0,Side*14500,-71), FVector(400,13,.045), Asphalt,false);
+  for(int32 X=-19500; X<=19500; X+=600)
+  {
+   Block(FVector(X,Side*14500,-67),FVector(2.5,.12,.025),Yellow,false);
+   for(float Edge : {-570.f,570.f})
+    Block(FVector(X,Side*14500+Edge,-67),FVector(5.98,.10,.025),Mark,false);
+  }
+  for(int32 X : {-9500,9500})
+   for(int32 Stripe=-4; Stripe<=4; ++Stripe)
+    Block(FVector(X+Stripe*48,Y-Side*530,-65),FVector(.28,2.9,.025),Mark,false);
+ }
+ for(int32 Side : {-1,1})
+  for(int32 I=0; I<15; ++I)
+  {
+   const float X=Side*(5050.f+I*82.f);
+   const float Y=1500.f+FMath::Sin(I*.24f)*460.f;
+   Block(FVector(X,Y,-69.4f),FVector(.65,.08,.008),Rubber,false);
+  }
+ FRandomStream CityRandom(7319);
+ for(int32 Side : {-1,1})
+  for(int32 I=-9; I<=9; ++I)
+  {
+   const float X=I*2120.f+CityRandom.FRandRange(-260.f,260.f);
+   const float Y=Side*CityRandom.FRandRange(11800.f,12800.f);
+   const float Height=CityRandom.FRandRange(900.f,4100.f);
+   const float Width=CityRandom.FRandRange(700.f,1450.f);
+   auto* Facade=(I%3==0)?Brick:Stone;
+   Block(FVector(X,Y,Height*.5f-70),FVector(Width/100,9,Height/100),Facade,false);
+   for(float Z=270; Z<Height-80; Z+=315)
+    for(float Offset=-Width*.36f; Offset<=Width*.36f; Offset+=180)
+     Block(FVector(X+Offset,Y-Side*451,Z),FVector(1.0,.035,1.5),Glass,false);
+   Block(FVector(X,Y,Height-45),FVector(Width/100+.15,9.15,.4),Concrete,false);
+   Block(FVector(X+Width*.18f,Y,Height+65),FVector(2.3,2.8,1.6),Metal,false);
+  }
+ if (auto* Landscape = W->SpawnActor<AActor>())
+ {
+  auto* Root = NewObject<USceneComponent>(Landscape);
+  Landscape->SetRootComponent(Root);
+  Landscape->AddInstanceComponent(Root);
+  Root->RegisterComponent();
+  auto Batch = [&](UStaticMesh* Shape, UMaterialInterface* Mat) -> UInstancedStaticMeshComponent*
+  {
+   if (!Shape) return nullptr;
+   auto* Mesh = NewObject<UInstancedStaticMeshComponent>(Landscape);
+   Landscape->AddInstanceComponent(Mesh);
+   Mesh->SetupAttachment(Root);
+   Mesh->SetStaticMesh(Shape);
+   Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+   Mesh->SetCanEverAffectNavigation(false);
+   if (Mat) Mesh->SetMaterial(0,Mat);
+   Mesh->RegisterComponent();
+   return Mesh;
+  };
+  auto* Cylinder = LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+  auto* Sphere = LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+  auto* Trunks=Batch(Cylinder,Bark);
+  auto* Dark=Batch(Sphere,LeafDark);
+  auto* Light=Batch(Sphere,LeafLight);
+  auto AddTreePart=[](UInstancedStaticMeshComponent* Mesh,FVector P,FVector S)
+  { if(Mesh) Mesh->AddInstance(FTransform(FQuat::Identity,P,S)); };
+  for(int32 Side : {-1,1})
+   for(int32 I=-10; I<=10; ++I)
+   {
+    const float X=I*890.f+CityRandom.FRandRange(-110.f,110.f);
+    const float Y=Side>0?4770.f:-3300.f;
+    const float H=CityRandom.FRandRange(220.f,340.f);
+    Block(FVector(X,Y,-44),FVector(1.75,1.75,.14),Stone,false);
+    Block(FVector(X,Y,-34),FVector(1.45,1.45,.10),Soil,false);
+    AddTreePart(Trunks,FVector(X,Y,-29+H*.5f),FVector(.23,.23,H/100));
+    const float Crown=CityRandom.FRandRange(1.6f,2.2f);
+    AddTreePart(Dark,FVector(X,Y,H-10),FVector(Crown,Crown,Crown*1.2f));
+    for(int32 J=0;J<5;++J)
+    {
+     const float Angle=J*2.f*PI/5.f;
+     AddTreePart(J%2?Dark:Light,FVector(X+FMath::Cos(Angle)*75,Y+FMath::Sin(Angle)*75,H+CityRandom.FRandRange(-20.f,60.f)),FVector(1.38,1.45,1.6));
+    }
+   }
+  UE_LOG(LogTemp,Display,TEXT("NeonRacing: realistic city foundation, sidewalks, street trees and distant skyline generated"));
+ }
+
  if (AActor* Decoration = W->SpawnActor<AActor>())
  {
   auto* Root = NewObject<USceneComponent>(Decoration);
@@ -481,14 +597,14 @@ void ANRGameMode::StartPlay(){
  }
  if(Asphalt&&Concrete&&Glass&&Mark&&Cyan&&Rose&&Metal) UE_LOG(LogTemp,Display,TEXT("NeonRacing: seven circuit materials loaded"));
  auto* Fog=W->SpawnActor<AExponentialHeightFog>();
- if(Fog){auto* F=Fog->GetComponent(); F->SetFogDensity(.018f); F->SetFogHeightFalloff(.22f);}
+ if(Fog){auto* F=Fog->GetComponent(); F->SetFogDensity(.009f); F->SetFogHeightFalloff(.18f);}
  auto* PP=W->SpawnActor<APostProcessVolume>();
- if(PP){PP->bUnbound=true; auto& S=PP->Settings; S.bOverride_BloomIntensity=true; S.BloomIntensity=.65f; S.bOverride_VignetteIntensity=true; S.VignetteIntensity=.28f; S.bOverride_AutoExposureBias=true; S.AutoExposureBias=.5f;}
+ if(PP){PP->bUnbound=true; auto& S=PP->Settings; S.bOverride_BloomIntensity=true; S.BloomIntensity=.27f; S.bOverride_VignetteIntensity=true; S.VignetteIntensity=.10f; S.bOverride_AutoExposureBias=true; S.AutoExposureBias=.05f;}
 
- auto* Sun=W->SpawnActor<ADirectionalLight>(FVector(0,0,3000),FRotator(-12,35,0));
- if(Sun){Sun->GetLightComponent()->SetMobility(EComponentMobility::Movable); Sun->GetLightComponent()->SetIntensity(3.5f); Sun->GetLightComponent()->SetLightColor(FLinearColor(1.f,.62f,.38f));}
+ auto* Sun=W->SpawnActor<ADirectionalLight>(FVector(0,0,3000),FRotator(-34,35,0));
+ if(Sun){Sun->GetLightComponent()->SetMobility(EComponentMobility::Movable); Sun->GetLightComponent()->SetIntensity(6.f); Sun->GetLightComponent()->SetLightColor(FLinearColor(1.f,.89f,.76f)); if(auto* Directional=Cast<UDirectionalLightComponent>(Sun->GetLightComponent())) Directional->SetAtmosphereSunLight(true);}
  if(auto* Atmosphere=W->SpawnActor<AActor>()){ auto* Component=NewObject<USkyAtmosphereComponent>(Atmosphere); Atmosphere->SetRootComponent(Component); Atmosphere->AddInstanceComponent(Component); Component->RegisterComponent(); }
- auto* Sky=W->SpawnActor<ASkyLight>(); if(Sky){Sky->GetLightComponent()->SetMobility(EComponentMobility::Movable); Sky->GetLightComponent()->RecaptureSky();}
+ auto* Sky=W->SpawnActor<ASkyLight>(); if(Sky){Sky->GetLightComponent()->SetMobility(EComponentMobility::Movable); Sky->GetLightComponent()->SetIntensity(1.f); Sky->GetLightComponent()->RecaptureSky();}
 
  Super::StartPlay();
  for(FConstPlayerControllerIterator It=W->GetPlayerControllerIterator();It;++It){
