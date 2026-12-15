@@ -66,7 +66,7 @@ export const metadata: Metadata = {
   creator: "KhazP (original game); Sean J. Smith (NeonRacing edition)",
   category: "games",
   // The patch notes as RSS (src/app/feed.xml): pages with their own alternates leave it to the home page
-  alternates: { canonical: "/", types: { "application/rss+xml": [{ url: "/feed.xml", title: "LibreCorsa: What's new" }] } },
+  alternates: { canonical: "/", types: { "application/rss+xml": [{ url: "/feed.xml", title: "NeonRacing: What's new" }] } },
   robots: {
     index: true,
     follow: true,

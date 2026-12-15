@@ -8,7 +8,7 @@ import { CONTACT_EMAIL, DOCS_URL, REPO_URL, SITE_NAME } from "@/lib/site";
 // What LibreCorsa is and what signing in is for, as a page that reads the same without running any script: the home
 // page's About tab says the same only once the page runs. It is also the home page link on Google's sign-in consent
 // screen, which Google's review reads this way.
-const DESCRIPTION = "What LibreCorsa is, what is in it, and what signing in is for.";
+const DESCRIPTION = "What NeonRacing is, what is in it, and what signing in is for.";
 
 export const metadata: Metadata = {
   title: "About",
@@ -61,9 +61,9 @@ export default function AboutPage() {
 
       <SiteSection id="maker" title="Who makes it">
         <p className={READ}>
-          The NeonRacing edition is maintained by Sean J. Smith · HRPTechAdvisor · DJTP — The Real Established Portal. It is based on LibreCorsa by KhazP and its contributors. Its code is open source on{" "}
+          The NeonRacing edition is maintained by Sean J. Smith · HRPTechAdvisor · DJTP — The Real Established Portal. It is based on LibreCorsa by Alp Yalay (KhazP) and its contributors. Its code is open source on{" "}
           <a href={REPO_URL} className={TEXT_LINK}>
-            GitHub
+            NeonRacing corresponding source (AGPL-3.0)
           </a>
           , and the{" "}
           <a href={DOCS_URL} className={TEXT_LINK}>

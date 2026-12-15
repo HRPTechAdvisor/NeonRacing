@@ -1,6 +1,6 @@
 name: Mobile game Pages
 on:
-  push:
+  pull_request:
     branches: [main]
   workflow_dispatch:
 permissions:
@@ -22,10 +22,12 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /NeonRacing
+          NEXT_PUBLIC_NEONRACING: '1'
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
   deploy:
+    if: ${{ false }}
     needs: build
     runs-on: ubuntu-latest
     environment:

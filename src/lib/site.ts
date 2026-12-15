@@ -5,7 +5,7 @@ export const SITE_NAME = "NeonRacing";
 export const SITE_TITLE = "NeonRacing | HRPTechAdvisor | Sean J. Smith";
 export const SITE_DESCRIPTION =
   "NeonRacing by HRPTechAdvisor and Sean J. Smith: a noncommercial LibreCorsa fork with 500 Hz physics, AI racing and touch controls.";
-export const REPO_URL = process.env.NEXT_PUBLIC_NEONRACING === "1" ? "https://github.com/HRPTechAdvisor/NeonRacing" : "https://github.com/librecorsa/librecorsa";
+export const REPO_URL = "https://github.com/HRPTechAdvisor/NeonRacing";
 /** Where a rights holder asks for an asset to be credited, corrected or removed */
 export const TAKEDOWN_URL = `${REPO_URL}/issues/new?template=takedown-request.yml`;
 /** Voluntary tips (same as .github/FUNDING.yml); never unlocks anything, the assets are non-commercial */
