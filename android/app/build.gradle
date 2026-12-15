@@ -21,7 +21,7 @@ plugins {
 }
 
 def twaManifest = [
-    applicationId: 'org.librecorsa.app',
+    applicationId: 'com.hrptechadvisor.neonracing',
     hostName: 'librecorsa.org', // The domain being opened in the TWA.
     launchUrl: '/play', // The start path for the TWA. Must be relative to the domain.
     name: 'LibreCorsa', // The application name.
@@ -59,7 +59,7 @@ def twaManifest = [
 
 android {
     compileSdkVersion 36
-    namespace "org.librecorsa.app"
+    namespace "com.hrptechadvisor.neonracing"
     // Optional tag-driven version overrides for CI releases; local builds keep the defaults below.
     def releaseVersionName = System.getenv('LIBRECORSA_ANDROID_VERSION_NAME')
     def releaseVersionCodeRaw = System.getenv('LIBRECORSA_ANDROID_VERSION_CODE')
@@ -75,7 +75,7 @@ android {
         resolvedVersionCode = parsed.toInteger()
     }
     defaultConfig {
-        applicationId "org.librecorsa.app"
+        applicationId "com.hrptechadvisor.neonracing"
         minSdkVersion 24
         targetSdkVersion 36
         versionCode resolvedVersionCode

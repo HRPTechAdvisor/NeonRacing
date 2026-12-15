@@ -19,6 +19,8 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - name: Generate NeonRacing branding
+        run: node scripts/site/neonracing-brand.mjs
       - name: Typecheck
         run: npm run typecheck
       - name: Build local-content edition
