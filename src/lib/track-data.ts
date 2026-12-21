@@ -238,8 +238,8 @@ export const LIVERIES: LiveryConfig[] = [
   // ---- House originals
   {
     id: "librecorsa",
-    name: "LibreCorsa #26",
-    team: "LibreCorsa",
+    name: "NeonRacing #26",
+    team: "HRP Neon Racing",
     primary: "#ccff00",
     secondary: "#11131a",
     accent: "#ff2a3c",
@@ -261,7 +261,7 @@ export const LIVERIES: LiveryConfig[] = [
       numberColor: "#ccff00",
       carbonExposure: 0.85,
       sponsors: {
-        title: "LIBRECORSA",
+        title: "NEONRACING",
         wing: "APEX LABS",
         nose: "VELOX",
         halo: "KRONOS",
