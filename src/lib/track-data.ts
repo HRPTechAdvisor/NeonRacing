@@ -11,7 +11,9 @@ import {
   TrackSamplePoint,
   TurnMetadata,
 } from "@/types/f1";
-import rawTrackJson from "../../public/tracks/rwanda_official_short/track_data.json";
+import referenceTrackJson from "../../public/tracks/rwanda_official_short/track_data.json";
+import hrpTrackJson from "../../public/tracks/hrp_neon/track_data.json";
+const rawTrackJson = hrpTrackJson as unknown as typeof referenceTrackJson;
 import { AI_LINE_WIDTH_SCALE, brakingZoneLevel, computeSpeedProfile, createLc26ProfileCarModel } from "./sim/speed-profile";
 import { resolveSurfaceTable, type SurfaceTable, type SurfaceTableOverrides } from "./sim/track-surfaces";
 import type { SceneryCutBox } from "./scenery-cuts";
@@ -31,7 +33,7 @@ export type RawTrackJson = Omit<BundledTrackJson, "metadata"> & { metadata: Omit
  * The circuit that ships inside the bundle and loads first: RISE Motordrome's short lap. The other circuits (its
  * Grand Prix lap among them) are fetched when the player picks one (track-registry.ts).
  */
-export const DEFAULT_TRACK_ID = "rwanda_official_short";
+export const DEFAULT_TRACK_ID = "hrp_neon";
 
 /** The bundled circuit's track data (its outline in the circuit browser while another circuit is loaded) */
 export const DEFAULT_TRACK_JSON: RawTrackJson = rawTrackJson;
