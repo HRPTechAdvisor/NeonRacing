@@ -11,7 +11,7 @@ import {
   TrackSamplePoint,
   TurnMetadata,
 } from "@/types/f1";
-import referenceTrackJson from "../../public/tracks/rwanda_official_short/track_data.json";
+import type referenceTrackJson from "../../public/tracks/rwanda_official_short/track_data.json";
 import hrpTrackJson from "../../public/tracks/hrp_neon/track_data.json";
 const rawTrackJson = hrpTrackJson as unknown as typeof referenceTrackJson;
 import { AI_LINE_WIDTH_SCALE, brakingZoneLevel, computeSpeedProfile, createLc26ProfileCarModel } from "./sim/speed-profile";
