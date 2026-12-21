@@ -36,6 +36,9 @@ jobs:
           test -s out/index.html
           test -s out/play.html
           test -s out/offline-manifest.json
+          find out/tracks -maxdepth 1 -type d -name 'rwanda_official*' -exec rm -rf {} +
+          test -s out/tracks/hrp_neon/track_data.json
+          test -z "$(find out -type f -iname '*rwanda_official*' -print -quit)"
           touch out/.nojekyll
           cp LICENSE CREDITS.md THIRD_PARTY_NOTICES.md out/
       - uses: actions/upload-artifact@v4
