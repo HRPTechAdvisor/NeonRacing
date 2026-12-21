@@ -1,5 +1,19 @@
 [
   {
+    "id": "hrp_neon",
+    "name": "HRP Neon International Speedway",
+    "layout": "Development Circuit",
+    "country": "United States",
+    "city": "Fictional venue",
+    "lengthM": 2357,
+    "turns": 0,
+    "direction": "Counterclockwise",
+    "quality": "original",
+    "type": "permanent",
+    "dataUrl": "/tracks/hrp_neon/track_data.json",
+    "unlisted": true
+  },
+  {
     "id": "rwanda_official_short",
     "name": "RISE Motordrome",
     "layout": "Short layout",
