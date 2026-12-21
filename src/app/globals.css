@@ -1437,3 +1437,9 @@ body {
   letter-spacing: 0.06em;
   line-height: 1;
 }
+
+/* Independent NeonRacing edition signature; never intercept driving input outside the link. */
+.hrp-edition-signature{position:fixed;z-index:30;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);pointer-events:none;text-align:center;font-family:var(--font-chakra),sans-serif;color:#e8faff;max-width:42vw}
+.hrp-edition-signature a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 12px;background:linear-gradient(120deg,#081222e8,#23143be8);border-bottom:2px solid #a78bfa;border-radius:0 0 8px 8px;text-decoration:none;pointer-events:auto;box-shadow:0 3px 12px #0005}
+.hrp-edition-signature strong{font-size:12px;letter-spacing:.12em;color:#8eeaff}.hrp-edition-signature span{font-size:8px;letter-spacing:.08em}.hrp-edition-signature small{font-size:8px;color:#d9baff}.hrp-edition-signature a:focus-visible{outline:2px solid #fff}
+@media(max-height:500px){.hrp-edition-signature{top:max(2px,env(safe-area-inset-top))}.hrp-edition-signature a{padding:2px 8px}.hrp-edition-signature span{font-size:7px}}
