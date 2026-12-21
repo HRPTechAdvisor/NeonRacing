@@ -33,7 +33,7 @@ export type RawTrackJson = Omit<BundledTrackJson, "metadata"> & { metadata: Omit
  * The circuit that ships inside the bundle and loads first: RISE Motordrome's short lap. The other circuits (its
  * Grand Prix lap among them) are fetched when the player picks one (track-registry.ts).
  */
-export const DEFAULT_TRACK_ID = "hrp_neon";
+export const DEFAULT_TRACK_ID: string = "hrp_neon";
 
 /** The bundled circuit's track data (its outline in the circuit browser while another circuit is loaded) */
 export const DEFAULT_TRACK_JSON: RawTrackJson = rawTrackJson;
