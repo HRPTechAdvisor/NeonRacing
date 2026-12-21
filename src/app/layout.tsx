@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  publisher: "HRPTechAdvisor",
+  publisher: "HRPTechAdvisor | HRP Game Studios | The Real Established Portal",
   keywords: [
     "sim racing",
     "racing simulator",
@@ -151,6 +151,12 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <I18nProvider>{children}</I18nProvider>
+        <aside aria-label="NeonRacing edition branding" className="hrp-edition-signature">
+          <a href="https://github.com/HRPTechAdvisor/NeonRacing" aria-label="NeonRacing corresponding source code">
+            <strong>HRP TECH ADVISOR</strong><span>HRP GAME STUDIOS · DJTP</span>
+            <span>THE REAL ESTABLISHED PORTAL</span><small>NEONRACING · SOURCE CODE</small>
+          </a>
+        </aside>
         {/* Under the offline launcher, it quits once no page of the game is open */}
         <LauncherHeartbeat />
       </body>
